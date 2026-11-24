@@ -5,7 +5,7 @@ A lightweight, high-performance browser extension for **Google Chrome** and **Mi
 ![ChromeTabsPlus Demo](./assets/demo.gif)
 
 ## 🔗 Install
-- **Chrome Web Store:** [Install AutoTabGrouper](https://chromewebstore.google.com/detail/ajpignjimcgbedghdkihgefdhmlpgahc)
+- **Chrome Web Store:** [Install ChomeTabsPlus](https://chromewebstore.google.com/detail/ajpignjimcgbedghdkihgefdhmlpgahc)
 - **Manual / Other Chromium Browsers (Edge, Brave):** Download `AutoTabGrouper-v1.0.0.zip` from **Assets** below, extract it, and load via `chrome://extensions` with **Developer mode** enabled.
 
 ## ✨ Features
