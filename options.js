@@ -161,7 +161,7 @@ if (importBtn && importFileInput) {
         // Basic structural validation
         const isValid = importedRules.every(r => r.id && r.name && Array.isArray(r.patterns));
         if (!isValid) {
-          alert("Import failed: The selected file does not match the required Auto Tab Grouper format.");
+          alert("Import failed: The selected file does not match the required ChromeTabsPlus format.");
           return;
         }
 

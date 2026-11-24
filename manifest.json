@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "Auto Tab Grouper",
+  "name": "ChromeTabsPlus",
   "version": "1.0.0",
   "description": "Automatically organizes tabs into custom groups based on user-defined domain and URL patterns.",
   "permissions": [
@@ -21,7 +21,7 @@
     "open_in_tab": true
   },
   "action": {
-    "default_title": "Auto Tab Grouper Settings",
+    "default_title": "ChromeTabsPlus Settings",
     "default_icon": {
       "16": "icons/icon16.png",
       "48": "icons/icon48.png"

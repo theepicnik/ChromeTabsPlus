@@ -67,11 +67,22 @@ async function handleTabGrouping(tab) {
   const targetUrl = tab.url || tab.pendingUrl;
 
   if (isRestrictedUrl(targetUrl)) return;
-  if (tab.groupId && tab.groupId !== -1) return; // Skip if already grouped
 
   const { rules = [] } = await chrome.storage.sync.get("rules");
   const matchedRule = findMatchingRule(targetUrl, rules);
-  if (!matchedRule) return;
+  const isGrouped = tab.groupId !== undefined && tab.groupId !== -1;
+
+  // 1. If the URL matches no rule, ungroup it if it inherited or belongs to a group
+  if (!matchedRule) {
+    if (isGrouped) {
+      try {
+        await chrome.tabs.ungroup([tab.id]);
+      } catch (err) {
+        console.debug("Tab ungrouping skipped:", err);
+      }
+    }
+    return;
+  }
 
   try {
     const existingGroups = await chrome.tabGroups.query({
@@ -79,6 +90,12 @@ async function handleTabGrouping(tab) {
       title: matchedRule.name
     });
 
+    // 2. If it's already in the exact right group, do nothing
+    if (isGrouped && existingGroups.some((g) => g.id === tab.groupId)) {
+      return;
+    }
+
+    // 3. Otherwise, add to the matching group (or create a new one)
     let groupId;
     if (existingGroups.length > 0) {
       groupId = existingGroups[0].id;
@@ -93,13 +110,12 @@ async function handleTabGrouping(tab) {
       });
     }
 
-    // Force update the group title and color explicitly for Edge compatibility
     await chrome.tabGroups.update(groupId, {
       title: matchedRule.name,
       color: matchedRule.color || "blue"
     });
   } catch (err) {
-    console.debug("Edge tab grouping handled with fallback:", err);
+    console.debug("Tab grouping handled with fallback:", err);
   }
 }
 

@@ -1,8 +1,8 @@
-# 🧩 Auto Tab Grouper
+# 🧩 ChromeTabsPlus
 
 A lightweight, high-performance browser extension for **Google Chrome** and **Microsoft Edge** that automatically organizes your tabs into custom color-coded groups based on user-defined domain and URL patterns.
 
-![Auto Tab Grouper Demo](./assets/demo.gif)
+![ChromeTabsPlus Demo](./assets/demo.gif)
 
 ## 🔗 Install
 - **Chrome Web Store:** [Install AutoTabGrouper](https://chromewebstore.google.com/detail/ajpignjimcgbedghdkihgefdhmlpgahc)
