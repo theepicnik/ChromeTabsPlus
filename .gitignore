@@ -1,0 +1,28 @@
+# macOS metadata & Finder files
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+__MACOSX/
+
+# Windows & Linux thumbnail/temp files
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+*~
+
+# Release archives & checksums
+*.zip
+SHA256SUMS.txt
+
+# Editor & IDE directories
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Node / tooling (if added later)
+node_modules/
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
