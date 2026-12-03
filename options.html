@@ -1,278 +1,305 @@
-  <!DOCTYPE html>
-  <html lang="en">
+<!DOCTYPE html>
+<html lang="en">
 
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ChromeTabsPlus — Settings</title>
-    <style>
-      :root {
-        --bg: #f5f7fa;
-        --card: #ffffff;
-        --text: #1f2937;
-        --muted: #6b7280;
-        --border: #e5e7eb;
-        --primary: #0078d4;
-        --primary-hover: #0063b1;
-        --danger: #dc2626;
-      }
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ChromeTabsPlus — Settings</title>
+  <style>
+    :root {
+      --bg: #f5f7fa;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --primary: #0078d4;
+      --primary-hover: #0063b1;
+      --danger: #dc2626;
+    }
 
-      body {
-        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-        background: var(--bg);
-        color: var(--text);
-        margin: 0;
-        padding: 32px 16px;
-      }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 32px 16px;
+    }
 
-      .container {
-        max-width: 760px;
-        margin: 0 auto;
-      }
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+    }
 
-      header {
-        margin-bottom: 24px;
-      }
+    header {
+      margin-bottom: 24px;
+    }
 
-      h1 {
-        margin: 0 0 6px 0;
-        font-size: 24px;
-      }
+    h1 {
+      margin: 0 0 6px 0;
+      font-size: 24px;
+    }
 
-      p.subtitle {
-        margin: 0;
-        color: var(--muted);
-        font-size: 14px;
-      }
+    p.subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
 
-      .card {
-        background: var(--card);
-        border: 1px solid var(--border);
-        border-radius: 8px;
-        padding: 20px;
-        margin-bottom: 20px;
-        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
-      }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+    }
 
-      .form-row {
-        display: grid;
-        grid-template-columns: 2fr 1fr;
-        gap: 12px;
-        margin-bottom: 12px;
-      }
+    .backup-card {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
 
-      label {
-        display: block;
-        font-size: 13px;
-        font-weight: 600;
-        margin-bottom: 6px;
-      }
+    .backup-card h3 {
+      margin: 0 0 4px 0;
+      font-size: 16px;
+    }
 
-      input[type="text"],
-      select,
-      textarea {
-        width: 100%;
-        box-sizing: border-box;
-        padding: 9px 12px;
-        border: 1px solid var(--border);
-        border-radius: 6px;
-        font-size: 14px;
-        font-family: inherit;
-      }
+    .backup-card p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
 
-      textarea {
-        resize: vertical;
-        min-height: 70px;
-      }
+    .backup-actions {
+      display: flex;
+      gap: 8px;
+    }
 
-      .hint {
-        font-size: 12px;
-        color: var(--muted);
-        margin-top: 4px;
-      }
+    .form-row {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
 
-      .btn-row {
-        display: flex;
-        gap: 10px;
-        margin-top: 14px;
-      }
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
 
-      button {
-        padding: 9px 16px;
-        border: none;
-        border-radius: 6px;
-        font-size: 14px;
-        font-weight: 600;
-        cursor: pointer;
-      }
+    input[type="text"],
+    select,
+    textarea {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 14px;
+      font-family: inherit;
+    }
 
-      .btn-primary {
-        background: var(--primary);
-        color: #fff;
-      }
+    textarea {
+      resize: vertical;
+      min-height: 70px;
+    }
 
-      .btn-primary:hover {
-        background: var(--primary-hover);
-      }
+    .hint {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
 
-      .btn-secondary {
-        background: #e5e7eb;
-        color: var(--text);
-      }
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 14px;
+    }
 
-      .btn-danger {
-        background: #fee2e2;
-        color: var(--danger);
-      }
+    button {
+      padding: 9px 16px;
+      border: none;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
 
-      .rule-item {
-        display: flex;
-        justify-content: space-between;
-        align-items: flex-start;
-        padding: 16px;
-        border: 1px solid var(--border);
-        border-radius: 8px;
-        margin-bottom: 12px;
-        background: #fff;
-      }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
 
-      .rule-header {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        margin-bottom: 8px;
-      }
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
 
-      .badge {
-        padding: 3px 10px;
-        border-radius: 999px;
-        font-size: 13px;
-        font-weight: 600;
-        color: #fff;
-      }
+    .btn-secondary {
+      background: #e5e7eb;
+      color: var(--text);
+    }
 
-      .patterns-list {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 6px;
-      }
+    .btn-danger {
+      background: #fee2e2;
+      color: var(--danger);
+    }
 
-      .pattern-pill {
-        background: #f3f4f6;
-        border: 1px solid #d1d5db;
-        padding: 2px 8px;
-        border-radius: 4px;
-        font-family: monospace;
-        font-size: 12px;
-      }
+    .rule-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding: 16px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 12px;
+      background: #fff;
+    }
 
-      .rule-actions {
-        display: flex;
-        gap: 8px;
-      }
+    .rule-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
 
-      /* Edge/Chrome Tab Group Colors */
-      .color-grey {
-        background: #5f6368;
-      }
+    .badge {
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #fff;
+    }
 
-      .color-blue {
-        background: #1a73e8;
-      }
+    .patterns-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
 
-      .color-red {
-        background: #d93025;
-      }
+    .pattern-pill {
+      background: #f3f4f6;
+      border: 1px solid #d1d5db;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-family: monospace;
+      font-size: 12px;
+    }
 
-      .color-yellow {
-        background: #f9ab00;
-        color: #202124;
-      }
+    .rule-actions {
+      display: flex;
+      gap: 8px;
+    }
 
-      .color-green {
-        background: #188038;
-      }
+    .empty-state {
+      color: #6b7280;
+      text-align: center;
+    }
 
-      .color-pink {
-        background: #d01884;
-      }
+    /* Chrome Tab Group Colors */
+    .color-grey {
+      background: #5f6368;
+    }
 
-      .color-purple {
-        background: #a142f4;
-      }
+    .color-blue {
+      background: #1a73e8;
+    }
 
-      .color-cyan {
-        background: #007b83;
-      }
+    .color-red {
+      background: #d93025;
+    }
 
-      .color-orange {
-        background: #fa903e;
-        color: #202124;
-      }
-    </style>
-  </head>
+    .color-yellow {
+      background: #f9ab00;
+      color: #202124;
+    }
 
-  <body>
-    <div class="container">
-      <header>
-        <h1>ChromeTabsPlus Settings</h1>
-        <p class="subtitle">Define custom tab groups and URL patterns. Matching tabs will be grouped automatically.</p>
-      </header>
+    .color-green {
+      background: #188038;
+    }
 
-      <div class="card">
-        <form id="rule-form">
-          <input type="hidden" id="rule-id" />
-          <div class="form-row">
-            <div>
-              <label for="group-name">Group Name</label>
-              <input type="text" id="group-name" placeholder="e.g., Cloud" required />
-            </div>
-            <div>
-              <label for="group-color">Group Color</label>
-              <select id="group-color">
-                <option value="blue">Blue</option>
-                <option value="purple">Purple</option>
-                <option value="green">Green</option>
-                <option value="orange">Orange</option>
-                <option value="red">Red</option>
-                <option value="cyan">Cyan</option>
-                <option value="pink">Pink</option>
-                <option value="yellow">Yellow</option>
-                <option value="grey">Grey</option>
-              </select>
-            </div>
-          </div>
+    .color-pink {
+      background: #d01884;
+    }
 
+    .color-purple {
+      background: #a142f4;
+    }
+
+    .color-cyan {
+      background: #007b83;
+    }
+
+    .color-orange {
+      background: #fa903e;
+      color: #202124;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <header>
+      <h1>ChromeTabsPlus Settings</h1>
+      <p class="subtitle">Define custom tab groups and URL patterns. Matching tabs will be grouped automatically.</p>
+    </header>
+
+    <div class="card">
+      <form id="rule-form">
+        <input type="hidden" id="rule-id" />
+        <div class="form-row">
           <div>
-            <label for="url-patterns">URL / Domain Patterns</label>
-            <textarea id="url-patterns" placeholder="aws.amazon.com, *.azure.com" required></textarea>
-            <div class="hint">Separate multiple patterns with commas or new lines.</div>
+            <label for="group-name">Group Name</label>
+            <input type="text" id="group-name" maxlength="80" placeholder="e.g., Cloud" required />
           </div>
-
-          <div class="btn-row">
-            <button type="submit" class="btn-primary" id="save-btn">Add Group Rule</button>
-            <button type="button" class="btn-secondary" id="cancel-btn" style="display: none;">Cancel Edit</button>
+          <div>
+            <label for="group-color">Group Color</label>
+            <select id="group-color">
+              <option value="blue">Blue</option>
+              <option value="purple">Purple</option>
+              <option value="green">Green</option>
+              <option value="orange">Orange</option>
+              <option value="red">Red</option>
+              <option value="cyan">Cyan</option>
+              <option value="pink">Pink</option>
+              <option value="yellow">Yellow</option>
+              <option value="grey">Grey</option>
+            </select>
           </div>
-        </form>
-      </div>
+        </div>
 
-      <div id="rules-container"></div>
+        <div>
+          <label for="url-patterns">URL / Domain Patterns</label>
+          <textarea id="url-patterns" placeholder="aws.amazon.com, *.azure.com" required></textarea>
+          <div class="hint">Separate multiple patterns with commas or new lines.</div>
+        </div>
+
+        <div class="btn-row">
+          <button type="submit" class="btn-primary" id="save-btn">Add Group Rule</button>
+          <button type="button" class="btn-secondary" id="cancel-btn" style="display: none;">Cancel Edit</button>
+        </div>
+      </form>
     </div>
 
-    <div class="card" style="display: flex; gap: 10px; align-items: center; justify-content: space-between;">
+    <div class="card backup-card">
       <div>
-        <h3 style="margin: 0 0 4px 0; font-size: 16px;">Backup & Restore Rules</h3>
-        <p style="margin: 0; font-size: 13px; color: var(--muted);">Export your custom group rules to a file or import
-          them on another browser.</p>
+        <h3>Backup &amp; Restore Rules</h3>
+        <p>Export your custom group rules to a file or import them on another browser.</p>
       </div>
-      <div style="display: flex; gap: 8px;">
+      <div class="backup-actions">
         <button type="button" class="btn-secondary" id="export-btn">Export JSON</button>
         <button type="button" class="btn-secondary" id="import-btn">Import JSON</button>
-        <input type="file" id="import-file" accept=".json" style="display: none;" />
+        <input type="file" id="import-file" accept=".json,application/json" style="display: none;" />
       </div>
     </div>
 
-    <script src="options.js"></script>
-  </body>
+    <div id="rules-container"></div>
+  </div>
 
-  </html>
+  <script src="options.js"></script>
+</body>
+
+</html>
