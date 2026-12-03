@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "ChromeTabsPlus",
-  "version": "1.0.0",
+  "version": "1.2.0",
   "description": "Automatically organizes tabs into custom groups based on user-defined domain and URL patterns.",
   "permissions": [
     "tabs",
