@@ -1,49 +1,33 @@
-# 🧩 ChromeTabsPlus
+# ChromeTabsPlus
 
-A lightweight, high-performance browser extension for **Google Chrome** and **Microsoft Edge** that automatically organizes your tabs into custom color-coded groups based on user-defined domain and URL patterns.
+An open-source, privacy-first Manifest V3 browser extension for Google Chrome that automatically organizes and color-codes tabs into groups using local domain and wildcard rules.
 
 ![ChromeTabsPlus Demo](./assets/demo.gif)
 
-## 🔗 Install
-- **Chrome Web Store:** [Install ChomeTabsPlus](https://chromewebstore.google.com/detail/ajpignjimcgbedghdkihgefdhmlpgahc)
-- **Manual / Other Chromium Browsers (Edge, Brave):** Download `AutoTabGrouper-v1.0.0.zip` from **Assets** below, extract it, and load via `chrome://extensions` with **Developer mode** enabled.
+## Key Features
+- **Rule-Based Auto-Grouping & Ungrouping:** Automatically groups tabs matching configured domains or wildcard patterns (such as `*.github.com`, `aws.amazon.com`, or `*.azure.com`) and ungroups tabs when navigating away to non-matching URLs.
+- **Custom Group Names & Colors:** Assigns custom group titles and Chrome tab group colors (`grey`, `blue`, `red`, `yellow`, `green`, `pink`, `purple`, `cyan`, `orange`).
+- **One-Click Settings Access:** Click the **ChromeTabsPlus** icon in the toolbar or Extensions menu to open the settings page directly.
+- **Top-Placed Backup & Restore:** Quick access to export or import rule sets directly below the rule editor form.
+- **100% Local Storage:** Stores rules on-device in `chrome.storage.local` with zero external servers, accounts, or sync dependencies.
+- **Validated JSON Import & Export:** Back up and restore rule sets with file-size limits, rule/pattern caps, non-empty pattern checks, and allowed color validation.
 
-## ✨ Features
+## Security & Permissions
+ChromeTabsPlus uses a least-privilege Manifest V3 architecture:
+- `tabs` — Reads tab URLs, group IDs, and window context to apply matching rules.
+- `tabGroups` — Creates, updates, and ungroups tab groups in the active window.
+- `storage` — Saves and loads user-defined rules locally via `chrome.storage.local`.
 
-- **Automatic Pattern Matching:** Supports wildcards (`*.github.com`) and bare domains.
-- **Cross-Browser Color Support:** Fully compatible with both Chrome and Edge tab group palettes.
-- **JSON Backup & Restore:** Easily export your custom rules and import them across different browsers.
-- **Privacy First:** 100% local execution using `chrome.storage.sync`. No external tracking or data collection.
-- **Manifest V3:** Built on modern, secure Chromium extension standards.
+No host permissions, content scripts, external network requests, remote code execution, or analytics telemetry are used. URL evaluation is restricted strictly to `http:` and `https:` schemes with bounded wildcard matching, options UI elements are built using DOM APIs (`replaceChildren`, `createElement`, and `textContent`) without `innerHTML`, and `manifest.json` enforces `script-src 'self'; object-src 'none';`.
 
-## 🚀 Installation (Developer Mode)
+## Installation (Manual / Unpacked)
+1. Download or clone the repository to a local folder.
+2. Open `chrome://extensions` in Google Chrome.
+3. Enable **Developer mode**, click **Load unpacked**, and select the project folder.
 
-If you want to install it locally:
-
-1. Clone or download this repository as a `.zip` file and extract it.
-2. Open your browser and navigate to:
-  - **Chrome:** `chrome://extensions`
-  - **Edge:** `edge://extensions`
-3. Enable **Developer mode** (toggle in the top right).
-4. Click **Load unpacked** and select your project folder.
-
-## ⚙️ Usage
-
-1. Click the extension icon to open the **Settings Dashboard**.
-2. Add a new Group Rule with your target Group Name, Color, and Domain Patterns (e.g., `*.amazon.com`).
-3. Open matching URLs—they will instantly sort into their designated groups!
-
-## 🤝 Contributing
-
-Contributions, issues, and feature requests are welcome! Feel free to check out the [issues page](../../issues).
-
-## 📄 License
-
-Distributed under the MIT License. See `LICENSE` for more information.
-
-## 👤 Author
-
-**Nikhil Tamhankar**
-
-- GitHub: [@theepicnik](https://github.com/theepicnik)
-- LinkedIn: [Nikhil Tamhankar](https://www.linkedin.com/in/nikhiltamhankar/)
+## Building a Clean Release Package (`v1.2.0`)
+```bash
+rm -f ChromeTabsPlus-v1.2.0.zip SHA256SUMS.txt
+find . -name ".DS_Store" -o -name "._*" -o -name "__MACOSX" -exec rm -rf {} +
+zip -r ChromeTabsPlus-v1.2.0.zip manifest.json background.js options.html options.js icons/ LICENSE -x "*.DS_Store" -x "*__MACOSX*" -x "*/._*"
+shasum -a 256 ChromeTabsPlus-v1.2.0.zip > SHA256SUMS.txt
